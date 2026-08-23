@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITIL 4 Managing Professional (MP) Practice Exam</title>
+<style>
+:root{--bg:#0b1020;--card:#151c2e;--fg:#e8ecf5;--muted:#9aa6c0;--accent:#6ea8fe;--good:#3ecf8e;--bad:#ff6b6b;--line:#26304a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header h1{font-size:1.15rem;margin:0;font-weight:650}
+.pill{background:#1d2742;border:1px solid var(--line);color:var(--muted);padding:3px 10px;border-radius:999px;font-size:.78rem}
+.spacer{flex:1}
+button{cursor:pointer;border:1px solid var(--line);background:#1b2540;color:var(--fg);padding:9px 16px;border-radius:8px;font-size:.92rem;transition:.15s}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#08101f;border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.modebtns button.active{background:var(--accent);color:#08101f;border-color:var(--accent)}
+#timer{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+main{padding:22px;max-width:820px;margin:0 auto}
+#quiz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.qdomain{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.qno{font-size:.8rem;color:var(--muted)}
+.question{font-size:1.05rem;margin-bottom:18px;font-weight:550}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#121a2e;transition:.12s}
+.opt:hover{border-color:var(--accent)}
+.opt input{accent-color:var(--accent);width:17px;height:17px}
+.opt.correct{border-color:var(--good);background:rgba(62,207,142,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,107,107,.12)}
+.opt.dim{opacity:.55}
+.exp{margin-top:16px;padding:13px 15px;border-left:3px solid var(--accent);background:#101a30;border-radius:6px;font-size:.92rem;color:#cdd6ea}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.qnav .qcontrols{display:flex;gap:10px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:22px;display:none}
+.score h2{margin-top:0}
+.big{font-size:2.4rem;font-weight:700;margin:6px 0}
+.legend{font-size:.85rem;color:var(--muted);margin-top:8px}
+#pie{display:flex;flex-direction:column;align-items:center;margin:16px 0}
+#pie svg{max-width:240px}
+.pielabel{font-size:.8rem;color:var(--muted);text-align:center;margin-top:4px}
+.break{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.brow{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;padding:9px 12px;background:#121a2e;border:1px solid var(--line);border-radius:8px}
+.brow .pct{font-weight:650}
+.rec{margin-top:18px;padding:16px;border:1px solid var(--good);border-radius:10px;background:rgba(62,207,142,.08);display:none}
+.rec h3{margin:0 0 8px;font-size:1rem}
+.rec ul{margin:6px 0 0;padding-left:20px;font-size:.9rem;color:#cdd6ea}
+#review{margin-top:20px}
+.review-item{padding:13px 15px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px;background:#121a2e}
+.review-item .rq{font-weight:550;margin-bottom:6px}
+.review-item .rr{font-size:.85rem}
+.review-item .ok{color:var(--good)}
+.review-item .no{color:var(--bad)}
+.review-item .rx{font-size:.84rem;color:#cdd6ea;margin-top:6px}
+footer{padding:18px 22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);margin-top:30px}
+a{color:var(--accent)}
+</style></head>
+<body>
+<header>
+  <h1>ITIL 4 Managing Professional (MP) Practice Exam</h1>
+  <span class="pill">ITIL 4</span>
+  <span class="pill">60 questions</span>
+  <span class="spacer"></span>
+  <span id="progress" class="pill">Answered 0 / 60</span>
+</header>
+
+<div class="toolbar">
+  <div class="modebtns">
+    <button id="btnStudy" class="active" onclick="setMode('study')">Study mode</button>
+    <button id="btnExam" onclick="setMode('exam')">Exam mode</button>
+  </div>
+  <span id="timer"></span>
+  <span class="spacer"></span>
+  <button id="endBtn" class="primary" onclick="endExam()">End exam</button>
+  <button onclick="resetExam()">Reset</button>
+</div>
+
+<main>
+  <div id="quiz"></div>
+  <div class="score" id="score">
+    <h2>Result</h2>
+    <div class="big"><span id="scnum">0</span><span style="font-size:1rem;color:var(--muted)"> / 60</span></div>
+    <div id="verdict" class="legend"></div>
+    <div id="pie"></div>
+    <div class="break" id="breakdown"></div>
+    <div class="rec" id="rec"><h3>Focus area - weakest module</h3><ul id="recul"></ul></div>
+    <div id="review"></div>
+  </div>
+</main>
+
+<footer>
+  Self-made study companion for the ITIL 4 Managing Professional (MP) designation, covering the four core modules: Create, Deliver &amp; Support (CDS), Drive Stakeholder Engagement (DSE), High-velocity IT (HVIT) and Direct, Plan &amp; Improve (DPI). Not an official AXELOS/PeopleCert product.
+  Pair with the official <a href="https://www.axelos.com/certifications/itil-service-management/itil-managing-professional" target="_blank">ITIL 4 MP</a> guidance.
+</footer>
+
+<script>
+const DOMAINS = {"C":"Create, Deliver & Support","S":"Drive Stakeholder Engagement","H":"High-velocity IT","P":"Direct, Plan & Improve"};
+const STUDYGUIDE = {"C":["Shift left; value streams; service desk as SPOC.","Incidents vs problems vs known errors.","Collaborate Dev/Ops; manage tech debt."],"S":["Stakeholders co-create value.","Customer funds, user consumes, sponsor pays.","Two-way communication; moments of truth."],"H":["HVIT = digital fast value.","DevOps three ways: flow/feedback/learning.","Automate, design for failure, MVP."],"P":["DPI = direction + improvement.","Seven guiding principles.","Six value chain activities; CSF/KPI."]};
+const Q = [{"d":"C","q":"The 'shift left' concept in CDS means:","o":["Outsourcing support and note it to stay safe to stay safe to stay safe","Closing tickets quickly to look decisive without telling them","Involving support earlier in the value stream to prevent defects","Moving work to production faster and assume"],"a":2,"x":"Shift left = early quality/Support involvement."},{"d":"C","q":"A value stream in ITIL 4 is:","o":["The series of steps an organization uses to create and deliver value","A list of incidents and note it to stay safe to stay safe","A change calendar and defer it and defer it and defer it and defer it","A financial report to stay safe to stay safe"],"a":0,"x":"Value stream = steps to deliver value."},{"d":"C","q":"The purpose of a service desk is to:","o":["Manage suppliers to reduce noise and note it","Write code to keep peace without analysis","Provide a single point of contact for users and enable value","Approve changes before confirming at once before confirming"],"a":2,"x":"Service desk = single point of contact."},{"d":"C","q":"Technical debt refers to:","o":["The implied cost of rework from choosing an easy solution now","A paid support contract to look decisive without telling them before confirming","A hardware lease to reduce noise and note it to stay safe","A training budget and defer it and defer it and defer it and defer it and defer it"],"a":0,"x":"Tech debt = future rework cost."},{"d":"C","q":"Information and technology in the four dimensions supports:","o":["The value streams and processes with data, knowledge and tooling","Only finance and assume to keep peace without analysis","Only HR without telling them before confirming at once before confirming","Only marketing and skip the step and note it to stay safe to stay safe"],"a":0,"x":"Information/tech is a key dimension."},{"d":"C","q":"The 'customer' and 'user' in ITIL are:","o":["Always the same person without review before checking without telling them","Always external before confirming at once before confirming","Never defined to close it out to reduce noise and note it to stay safe","The customer funds/defines need; the user consumes the service"],"a":3,"x":"Customer vs user distinction."},{"d":"C","q":"A known error is:","o":["A change request to reduce noise and note it to stay safe","A new service to close it out to reduce noise and note it to stay safe","A problem with a documented root cause and workaround","An unknown incident and note it to stay safe to stay safe to stay safe"],"a":2,"x":"Known error = diagnosed with workaround."},{"d":"C","q":"The value chain activity 'obtain/build' is about:","o":["Hiring staff and assume to keep peace without analysis","Ensuring components are available to meet service requirements","Selling services to reduce noise and note it to stay safe","Resolving incidents and note it to stay safe to stay safe to stay safe to stay safe"],"a":1,"x":"Obtain/build = get components ready."},{"d":"C","q":"A workqueue in CDS helps by:","o":["Hiding work without analysis before confirming","Removing SLA and assume to keep peace without analysis","Skipping tests and skip the step and note it to stay safe to stay safe","Visualizing and prioritizing work flowing through a team"],"a":3,"x":"Workqueues manage flow."},{"d":"C","q":"The 'cost of poor quality' includes:","o":["Rework, failures and lost reputation from defects","Training only to close it out to reduce noise and note it","Tooling only and assume to keep peace without analysis before confirming","Salaries as a shortcut and move on as a shortcut and move on as a shortcut"],"a":0,"x":"Poor quality has real cost."},{"d":"C","q":"An incident is best defined as:","o":["A project and move on as a shortcut and move on as a shortcut","An unplanned interruption or reduction in service quality","A planned change to reduce noise and note it to stay safe to stay safe","A new requirement and defer it and defer it"],"a":1,"x":"Incident = disruption/quality drop."},{"d":"C","q":"The value chain activity 'deliver and support' is about:","o":["Ensuring services are delivered and supported per agreed specs","Designing strategy to stay safe to stay safe to stay safe","Negotiating contracts to save time to save time to save time to save time","Decommissioning before confirming at once before confirming at once before confirming"],"a":0,"x":"Deliver/support = operate services."},{"d":"C","q":"Collaboration between Dev and Ops in CDS aims to:","o":["Avoid ownership before confirming","Improve flow and reduce the cost of transitions","Increase silos and skip the step","Slow delivery to close it out to reduce noise"],"a":1,"x":"Dev/Ops collaboration improves flow."},{"d":"C","q":"A CSI (continual improvement) approach uses:","o":["Fixed budgets only to stay safe to stay safe to stay safe to stay safe to stay safe","No measurement and skip the step and note it to stay safe to stay safe","Blame and hope to save time to save time to save time to save time","The improvement model to identify and realize enhancements"],"a":3,"x":"Improvement model drives CDS gains."},{"d":"C","q":"Knowledge management in CDS protects against:","o":["Tooling cost and assume to keep peace without analysis","Network speed to close it out to reduce noise","Licensing and move on as a shortcut and move on","Loss of critical information when staff leave"],"a":3,"x":"KM retains organizational knowledge."},{"d":"S","q":"The purpose of Drive Stakeholder Engagement is to:","o":["Fix prices to keep peace without analysis before confirming at once before confirming","Foster relationships and integrate stakeholders into value co-creation","Avoid stakeholders to stay safe to stay safe","Reduce communication at once before confirming at once before confirming at once before confirming"],"a":1,"x":"DSE = engage stakeholders for value."},{"d":"S","q":"A service relationship is built on:","o":["Payment only and assume to keep peace without analysis before confirming","Contracts alone before confirming at once","Mutual value co-creation between provider and consumer","One-way delivery to reduce noise and note it to stay safe to stay safe"],"a":2,"x":"Relationships co-create value."},{"d":"S","q":"An interested party (stakeholder) is:","o":["Only the supplier and defer it and defer it and defer it and defer it","Only regulators before confirming at once before confirming at once","Any person or org that can affect or be affected by the service","Only the customer and defer it and defer it and defer it and defer it"],"a":2,"x":"Stakeholders have interest/affected."},{"d":"S","q":"The service consumer roles include:","o":["Only architect and skip the step","Only auditor and assume","Customer, user and sponsor","Only developer and skip the step"],"a":2,"x":"Consumer = customer/user/sponsor."},{"d":"S","q":"Communication in ITIL 4 should be:","o":["Two-way, targeted and supportive of relationships","One-way memos to close it out to reduce noise and note it to stay safe","Secret to avoid friction without analysis before confirming","Avoided without telling them before confirming at once before confirming"],"a":0,"x":"Two-way communication builds trust."},{"d":"S","q":"The 'moments of truth' concept describes:","o":["Incident timing before confirming at once before confirming at once","Billing dates to close it out to reduce noise and note it to stay safe","Project milestones to stay safe to stay safe to stay safe","Key interactions where stakeholder perception of value is shaped"],"a":3,"x":"Moments of truth shape perception."},{"d":"S","q":"A customer experience (CX) journey maps:","o":["Only the invoice to reduce noise and note it to stay safe","Only the SLA and assume to keep peace without analysis","The end-to-end experience a customer has with the service","Only the contract and defer it and defer it and defer it and defer it"],"a":2,"x":"CX journey = holistic experience."},{"d":"S","q":"The value of an employee experience (EX) focus is:","o":["Engaged staff deliver better service and retention","Lower pay and move on as a shortcut and move on","More meetings to close it out to reduce noise and note it","Less training to close it out to reduce noise and note it"],"a":0,"x":"EX drives better outcomes."},{"d":"S","q":"To manage multiple stakeholders, you should:","o":["Understand their needs, influence and desired outcomes","Ignore conflicts to reduce noise and note it to stay safe","Treat all identically to save time to save time","Communicate once to reduce noise and note it to stay safe"],"a":0,"x":"Tailor to each stakeholder."},{"d":"S","q":"A service mindset means:","o":["Avoiding users and skip the step and note it to stay safe to stay safe","Maximizing tickets to stay safe to stay safe to stay safe to stay safe to stay safe","Seeing the work as delivering value to others, not just tasks","Focusing on tools and defer it and defer it and defer it and defer it"],"a":2,"x":"Service mindset = value for others."},{"d":"S","q":"Stakeholder mapping helps by:","o":["Identifying who to engage and how based on power/interest","Removing stakeholders to save time to save time","Fixing SLAs without analysis before confirming at once before confirming","Setting prices and skip the step and note it to stay safe"],"a":0,"x":"Mapping guides engagement."},{"d":"S","q":"The difference between a customer and a sponsor is:","o":["Customer pays only to stay safe to stay safe to stay safe","The sponsor funds the service; the customer defines requirements","They are identical to stay safe to stay safe to stay safe to stay safe to stay safe","Sponsor is the user and note it to stay safe to stay safe"],"a":1,"x":"Sponsor funds; customer defines need."},{"d":"S","q":"Feedback mechanisms should be:","o":["Annual only without analysis before confirming at once","Ignored without telling them before confirming at once before confirming","One-way without telling them before confirming","Continuous and used to improve the relationship and service"],"a":3,"x":"Continuous feedback improves value."},{"d":"S","q":"Co-creation of value requires the consumer to:","o":["Be passive to keep peace without analysis before confirming","Pay only as a shortcut and move on as a shortcut","Avoid contact to close it out to reduce noise and note it to stay safe","Actively contribute inputs such as requirements and risks"],"a":3,"x":"Consumers actively contribute."},{"d":"S","q":"The 'three types of利益相关者' (stakeholders) in DSE are:","o":["Only users to keep peace without analysis before confirming at once before confirming","Only vendors and assume to keep peace without analysis","Those who define, consume and are affected by the service","Only managers to close it out to reduce noise"],"a":2,"x":"Define/consume/affected stakeholders."},{"d":"H","q":"High-velocity IT (HVIT) is concerned with:","o":["Paper forms without analysis before confirming at once before confirming at once","Using digital technology to enable fast, resilient value creation","Slow manual processes to save time to save time to save time to save time to save time","Avoiding automation and note it to stay safe to stay safe to stay safe"],"a":1,"x":"HVIT = digital fast value."},{"d":"H","q":"The HVIT 'technical' focus includes:","o":["Fixed hardware and skip the step and note it to stay safe to stay safe","Automation, CI/CD, resilient and loosely-coupled systems","Manual approvals to reduce noise and note it to stay safe to stay safe","Silos and hope to save time to save time to save time"],"a":1,"x":"HVIT tech = automation/CI-CD."},{"d":"H","q":"A minimum viable product (MVP) in HVIT is:","o":["A contract to keep peace without analysis","The smallest release that yields validated learning","A finished product to stay safe to stay safe","A bug list to keep peace without analysis before confirming at once"],"a":1,"x":"MVP = smallest learning release."},{"d":"H","q":"The 'fail fast' principle encourages:","o":["Blaming teams to close it out to reduce noise and note it","No testing to keep peace without analysis before confirming","Experimenting and learning from small failures quickly","Avoiding all risk and defer it and defer it and defer it"],"a":2,"x":"Fail fast = learn cheaply."},{"d":"H","q":"The three ways of DevOps are about:","o":["Flow, feedback and continual learning/experimentation","Cost, speed, blame to stay safe to stay safe to stay safe","Silos, secrets, fear at once before confirming at once before confirming","Manual, slow, fixed and note it to stay safe to stay safe"],"a":0,"x":"DevOps three ways = flow/feedback/learning."},{"d":"H","q":"A loosely-coupled architecture allows:","o":["Manual releases before confirming at once","Teams to deploy and change independently with less risk","Tight dependencies to stay safe to stay safe to stay safe","Single points of failure before checking without telling them"],"a":1,"x":"Loose coupling = independent change."},{"d":"H","q":"The purpose of automation in HVIT is to:","o":["Slow delivery to close it out to reduce noise and note it","Reduce toil, increase speed and improve consistency","Increase manual work at once before confirming at once before confirming","Add risk as a shortcut and move on as a shortcut and move on"],"a":1,"x":"Automation reduces toil."},{"d":"H","q":"A value stream in HVIT should be:","o":["Maximized for handoffs without review before checking without telling them","Hidden to avoid friction without analysis","Slow by design and skip the step and note it to stay safe","Optimized end-to-end for fast, safe delivery of value"],"a":3,"x":"HVIT optimizes the stream."},{"d":"H","q":"The 'sensing' capability in HVIT means:","o":["Ignoring markets to reduce noise and note it to stay safe to stay safe","Fixed plans without analysis before confirming at once before confirming","No data without telling them before confirming","Detecting changes and opportunities in the environment quickly"],"a":3,"x":"Sensing = detect change fast."},{"d":"H","q":"An anti-fragile system:","o":["Avoids change to close it out to reduce noise","Improves and grows stronger under stress and volatility","Breaks under load and defer it and defer it and defer it and defer it","Is static and move on as a shortcut and move on"],"a":1,"x":"Anti-fragile = strengthens under stress."},{"d":"H","q":"The HVIT guiding principle 'design for failure' means:","o":["Expect perfection and defer it and defer it and defer it and defer it","Avoid redundancy to reduce noise and note it","Single points to close it out to reduce noise and note it","Assume components fail and build in resilience/recovery"],"a":3,"x":"Design for failure = build resilience."},{"d":"H","q":"Continuous delivery enables:","o":["No testing to keep peace without analysis before confirming at once before confirming","Releasing small, frequent, low-risk changes to production","Big annual releases and note it to stay safe","Manual deploys and skip the step and note it"],"a":1,"x":"CD = small frequent safe releases."},{"d":"H","q":"The 'learning organization' concept implies:","o":["Teams continually experiment, reflect and embed improvements","No retrospectives and defer it and defer it and defer it and defer it","Fixed knowledge before confirming at once before confirming at once","Avoid feedback and skip the step and note it to stay safe to stay safe to stay safe"],"a":0,"x":"Learning org = continuous improvement."},{"d":"H","q":"The purpose of chaos engineering is to:","o":["Increase outages to reduce noise and note it to stay safe to stay safe to stay safe","Hide defects and assume to keep peace without analysis before confirming","Intentionally induce failures to test and improve resilience","Avoid testing to close it out to reduce noise and note it"],"a":2,"x":"Chaos engineering = proactive resilience testing."},{"d":"H","q":"A digital product mindset shifts focus from:","o":["Value to tasks and skip the step and note it to stay safe","Users to tools and skip the step and note it to stay safe to stay safe","Speed to cost to close it out to reduce noise","Delivering projects to delivering ongoing product value"],"a":3,"x":"Product over project mindset."},{"d":"P","q":"The purpose of Direct, Plan & Improve (DPI) is to:","o":["Provide a unified direction and ability to improve at all levels","Only manage incidents to save time to save time","Only approve budgets at once before confirming at once before confirming at once","Only hire staff before confirming at once before confirming"],"a":0,"x":"DPI = direction + improvement."},{"d":"P","q":"A strategy in ITIL 4 should be:","o":["Unrelated to goals to stay safe to stay safe to stay safe","Fixed forever to close it out to reduce noise and note it to stay safe","Secret to avoid friction without analysis before confirming","Aligned to the organization's purpose and value streams"],"a":3,"x":"Strategy aligns to purpose."},{"d":"P","q":"The difference between vision and mission is:","o":["Mission is the future to save time to save time to save time to save time","Vision is daily work at once before confirming at once before confirming","Vision is the aspiration; mission is the reason for existence","They are identical to stay safe to stay safe to stay safe to stay safe to stay safe"],"a":2,"x":"Vision = aspiration; mission = purpose."},{"d":"P","q":"A guiding principle in ITIL 4 is:","o":["A recommendation that can guide behavior across all activities","A rigid rule and assume to keep peace without analysis before confirming","A financial control and note it to stay safe to stay safe","A job title without analysis before confirming at once before confirming"],"a":0,"x":"Guiding principles guide behavior."},{"d":"P","q":"'Focus on value' means:","o":["Ignore users and assume to keep peace without analysis before confirming at once","Maximize cost to close it out to reduce noise and note it","Avoid outcomes and skip the step and note it to stay safe","All activity should contribute to value for the stakeholder"],"a":3,"x":"Everything should create value."},{"d":"P","q":"'Start where you are' advises you to:","o":["Copy others without analysis before confirming at once before confirming","Assess the current state before making changes, not assume","Ignore the present to stay safe to stay safe","Rebuild from zero blindly and hope to save time"],"a":1,"x":"Start where you are = assess first."},{"d":"P","q":"'Progress iteratively with feedback' means:","o":["Deliver in manageable steps and adjust using feedback","One big bang and assume to keep peace without analysis","No feedback without analysis before confirming at once before confirming","Fixed scope without analysis before confirming at once before confirming"],"a":0,"x":"Iterate with feedback."},{"d":"P","q":"'Collaborate and promote visibility' means:","o":["Work in silos to close it out","Avoid sharing to close it out to reduce noise","Work together and make work transparent","Hide work and move on as a shortcut and move on as a shortcut"],"a":2,"x":"Collaborate; make work visible."},{"d":"P","q":"'Think and work holistically' means:","o":["Work in isolation and defer it and defer it","Consider the whole system and its interdependencies","Optimize one part only without review before checking","Ignore context and skip the step and note it to stay safe to stay safe"],"a":1,"x":"Holistic = whole-system view."},{"d":"P","q":"'Keep it simple and practical' means:","o":["Use the minimum that works and avoid unnecessary complexity","Add complexity and skip the step and note it","Document everything and note it to stay safe to stay safe","Avoid outcomes and skip the step and note it to stay safe to stay safe"],"a":0,"x":"Simple and practical wins."},{"d":"P","q":"'Optimize and automate' means:","o":["Automate first, fix later and hope to save time","Never automate and skip the step and note it to stay safe","Avoid improvement and defer it","Improve the process before automating it"],"a":3,"x":"Optimize then automate."},{"d":"P","q":"A policy in ITIL is:","o":["An incident without analysis before confirming","A documented organizational intent or direction","A piece of code before confirming at once before confirming","A server as a shortcut and move on"],"a":1,"x":"Policy = intent/direction."},{"d":"P","q":"The 'value chain' in ITIL 4 has how many activities?","o":["Two to look decisive without telling them before confirming at once before confirming","Ten to look decisive without telling them before confirming at once before confirming","Six: plan, improve, engage, design/build, deliver/support, obtain/build","Three and hope to save time to save time to save time to save time to save time to save time"],"a":2,"x":"Six value chain activities."},{"d":"P","q":"Continual improvement should be:","o":["Done once and move on as a shortcut and move on","Avoided without telling them before confirming at once","Outsourced only before confirming at once","Embedded into every activity, not a separate phase"],"a":3,"x":"Improvement is everywhere."},{"d":"P","q":"The measurement of outcomes uses:","o":["No metrics to keep peace without analysis before confirming at once","Budgets only and assume to keep peace without analysis before confirming","Critical success factors and key performance indicators","Opinions only to close it out to reduce noise"],"a":2,"x":"CSF and KPI measure outcomes."}];
+const EXAM_MINUTES = 120;
+const PASS_PCT = 70;
+
+let mode = 'study';
+let current = 0;
+const answers = new Array(Q.length).fill(null);
+const revealed = new Array(Q.length).fill(false);
+let timer = null, remaining = EXAM_MINUTES*60;
+const quiz = document.getElementById('quiz');
+
+function setMode(m){
+  mode = m;
+  document.getElementById('btnStudy').classList.toggle('active', m==='study');
+  document.getElementById('btnExam').classList.toggle('active', m==='exam');
+  document.getElementById('timer').style.visibility = (m==='exam') ? 'visible':'hidden';
+  if(m==='exam'){ startTimer(); } else { stopTimer(); document.getElementById('timer').textContent=''; }
+  renderCurrent();
+}
+function startTimer(){
+  stopTimer();
+  remaining = EXAM_MINUTES*60;
+  updateTimer();
+  timer = setInterval(()=>{ remaining--; updateTimer(); if(remaining<=0){ stopTimer(); endExam(); } },1000);
+}
+function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+function updateTimer(){
+  const m=Math.floor(remaining/60), s=remaining%60;
+  document.getElementById('timer').textContent='Time '+m+':'+(s<10?'0':'')+s;
+}
+function updateProgress(){
+  const n=answers.filter(a=>a!==null).length;
+  document.getElementById('progress').textContent='Answered '+n+' / '+Q.length;
+}
+function renderCurrent(){
+  const q=Q[current];
+  let hs='<div class="qhead"><span class="qdomain">'+DOMAINS[q.d]+'</span><span class="qno">Question '+(current+1)+' of '+Q.length+'</span></div>';
+  hs+='<div class="question">'+q.q+'</div><div class="options">';
+  const chosen=answers[current];
+  const show=revealed[current];
+  q.o.forEach((opt,i)=>{
+    let cls='opt';
+    if(show){
+      if(i===q.a) cls+=' correct';
+      else if(chosen===i) cls+=' wrong';
+      else cls+=' dim';
+    }
+    hs+='<label class="'+cls+'"><input type="radio" name="opt" value="'+i+'" '+(chosen===i?'checked':'')+' onchange="choose('+i+')"> '+opt+'</label>';
+  });
+  hs+='</div>';
+  if(show){ hs+='<div class="exp"><strong>Explanation:</strong> '+q.x+'</div>'; }
+  const last = current===Q.length-1;
+  hs+='<div class="qnav"><button onclick="go(-1)" '+(current===0?'disabled':'')+'>&larr; Back</button>';
+  hs+='<div class="qcontrols">';
+  if(mode==='study' && !revealed[current]) hs+='<button onclick="reveal()">Reveal answer</button>';
+  hs+='<button class="primary" onclick="go(1)">'+(last?'Review / End':'Next &rarr;')+'</button>';
+  hs+='</div></div>';
+  quiz.innerHTML=hs;
+}
+function choose(i){ answers[current]=i; updateProgress(); renderCurrent(); }
+function reveal(){ revealed[current]=true; renderCurrent(); }
+function go(dir){
+  const nxt=current+dir;
+  if(nxt<0) return;
+  if(nxt>=Q.length){ endExam(); return; }
+  current=nxt; renderCurrent();
+}
+function endExam(){
+  stopTimer();
+  const answered=answers.filter(a=>a!==null).length;
+  let correct=0; const dom={};
+  Object.keys(DOMAINS).forEach(k=>dom[k]={t:0,c:0});
+  Q.forEach((q,i)=>{ dom[q.d].t++; if(answers[i]===q.a){ correct++; dom[q.d].c++; } });
+  const pct=Math.round(correct/Q.length*100);
+  document.getElementById('scnum').textContent=correct;
+  const pass = pct>=PASS_PCT;
+  document.getElementById('verdict').textContent = 'You answered '+answered+' of '+Q.length+'. Score: '+pct+'% (ITIL 4 pass is typically 70%). '+(pass?'PASS.':'Below pass mark.')+'';
+  renderPie(dom,pct);
+  const bd=document.getElementById('breakdown'); bd.innerHTML='';
+  Object.keys(DOMAINS).forEach(k=>{
+    const d=dom[k]; const p=d.t?Math.round(d.c/d.t*100):0;
+    const cls = p>=PASS_PCT?'ok':'no';
+    bd.innerHTML+='<div class="brow"><span>'+DOMAINS[k]+' <span style="color:var(--muted)">('+d.t+' Q)</span></span><span class="pct '+cls+'">'+d.c+'/'+d.t+' * '+p+'%</span></div>';
+  });
+  const rec=document.getElementById('rec'); rec.classList.add('show');
+  const weakest=Object.keys(DOMAINS).map(k=>({k,p:dom[k].t?dom[k].c/dom[k].t:1})).sort((a,b)=>a.p-b.p)[0];
+  const ul=document.getElementById('recul'); ul.innerHTML='';
+  (STUDYGUIDE[weakest.k]||[]).forEach(t=>ul.innerHTML+='<li>'+t+'</li>');
+  const rv=document.getElementById('review'); rv.innerHTML='<h3 style="margin:18px 0 8px">Review</h3>';
+  Q.forEach((q,i)=>{
+    const ok=answers[i]===q.a;
+    rv.innerHTML+='<div class="review-item"><div class="rq">'+(i+1)+'. '+q.q+'</div>'+
+      '<div class="rr '+(ok?'ok':'no')+'">'+(ok?'Correct':'Your answer: '+(answers[i]!==null?q.o[answers[i]]:'--'))+' | Correct: '+q.o[q.a]+'</div>'+
+      '<div class="rx"><strong>Why:</strong> '+q.x+'</div></div>';
+  });
+  document.getElementById('score').style.display='block';
+  document.getElementById('score').scrollIntoView({behavior:'smooth'});
+}
+function renderPie(dom, pct){
+  const colors={C:'#6ea8fe',S:'#3ecf8e',H:'#f5a623',P:'#c779e8'};
+  const segs=Object.keys(DOMAINS);
+  const total=segs.reduce((s,k)=>s+dom[k].t,0);
+  const R=70,Cx=90,Cy=90,sw=26;
+  let off=0,paths='';
+  segs.forEach(k=>{
+    const frac=dom[k].t/total, len=frac*2*Math.PI*R, col=colors[k]||'#888';
+    paths+='<circle cx="'+Cx+'" cy="'+Cy+'" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" '+
+      'stroke-dasharray="'+len+' '+(2*Math.PI*R-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 '+Cx+' '+Cy+')"></circle>';
+    off+=len;
+  });
+  document.getElementById('pie').innerHTML=
+    '<svg viewBox="0 0 180 180" width="200" height="200">'+paths+
+    '<text x="90" y="84" text-anchor="middle" font-size="26" font-weight="700" fill="#e8ecf5">'+pct+'%</text>'+
+    '<text x="90" y="104" text-anchor="middle" font-size="11" fill="#9aa6c0">correct</text></svg>'+
+    '<div class="pielabel">Segments sized by question count per module</div>';
+}
+function resetExam(){
+  for(let i=0;i<Q.length;i++){answers[i]=null; revealed[i]=false;}
+  current=0; document.getElementById('score').style.display='none';
+  if(mode==='exam') startTimer(); updateProgress(); renderCurrent();
+}
+setMode('study');
+updateProgress();
+</script>
+</body></html>
